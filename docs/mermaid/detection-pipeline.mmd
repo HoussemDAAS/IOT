@@ -1,0 +1,10 @@
+graph LR
+    A[Capture Frame] --> B[Preprocessing]
+    B --> C[YOLOv8 Inference]
+    C --> D{Objets Detectes?}
+    D -->|Oui| E[Extraire Bounding Boxes]
+    D -->|Non| F[Frame Vide]
+    E --> G[Construire JSON Event]
+    F --> G
+    G --> H[Publish MQTT]
+    H --> I[Afficher Annotations]

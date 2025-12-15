@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant USER as Utilisateur
+    participant DASH as Dashboard
+    participant BRK as Broker MQTT
+    participant DEV as Device IoT
+    
+    USER->>DASH: Clic sur bouton commande
+    DASH->>DASH: Construire JSON commande
+    DASH->>BRK: Publish sur topic commands
+    BRK->>DEV: Forward commande
+    DEV->>DEV: Parser et executer
+    DEV->>DEV: Mettre a jour etat interne

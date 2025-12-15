@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant CAM as Webcam
+    participant YOLO as YOLOv8
+    participant DEV as Device MQTT
+    participant BRK as Broker MQTT
+    participant SUB as Subscriber
+    participant DB as SQLite
+    
+    loop Chaque Frame
+        CAM->>YOLO: Capture frame
+        YOLO->>YOLO: Detection objets
+        YOLO->>DEV: Liste objets detectes
+        DEV->>BRK: Publish JSON event
+        BRK->>SUB: Forward event
+        SUB->>DB: INSERT detection
+    end

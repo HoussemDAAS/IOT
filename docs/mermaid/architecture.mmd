@@ -1,0 +1,28 @@
+graph TB
+    subgraph Device["Device IoT"]
+        CAM[Webcam]
+        YOLO[YOLOv8 Detection]
+        PUB[MQTT Publisher]
+    end
+    
+    subgraph Broker["Broker MQTT"]
+        HIVEMQ[HiveMQ Public Broker]
+    end
+    
+    subgraph Backend["Backend Service"]
+        SUB[MQTT Subscriber]
+        DB[(SQLite Database)]
+    end
+    
+    subgraph Interface["Interface Utilisateur"]
+        DASH[Dashboard Streamlit]
+    end
+    
+    CAM -->|Frame Video| YOLO
+    YOLO -->|Objets Detectes| PUB
+    PUB -->|Publish Events| HIVEMQ
+    HIVEMQ -->|Subscribe Events| SUB
+    SUB -->|Insert| DB
+    DB -->|Query| DASH
+    DASH -->|Publish Commands| HIVEMQ
+    HIVEMQ -->|Subscribe Commands| PUB

@@ -1,9 +1,3 @@
-"""
-Service Subscriber MQTT pour le système IoT
-Reçoit les événements et les stocke dans SQLite
-Mini-projet MP2L - 2025
-"""
-
 import sys
 import json
 import time

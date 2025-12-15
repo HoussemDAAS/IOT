@@ -36,6 +36,7 @@ env/
 # Jupyter Notebook
 .ipynb_checkpoints/
 *.ipynb_checkpoints
+notebooks/
 
 # YOLOv8 models (large files)
 *.pt

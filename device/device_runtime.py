@@ -1,9 +1,3 @@
-"""
-Script principal du device IoT de détection d'objets
-Capture webcam + YOLOv8 + MQTT
-Mini-projet MP2L - 2025
-"""
-
 import sys
 import json
 import time

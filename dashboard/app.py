@@ -1,8 +1,3 @@
-"""
-Dashboard pour le système IoT de détection d'objets
-Mini-projet MP2L - 2025
-"""
-
 import sys
 import json
 import time
